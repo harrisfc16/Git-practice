@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekend Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2118;
+    --paper:#f4f1e6;
+    --moss:#3f5e3a;
+    --moss-deep:#2c4528;
+    --clay:#c8643c;
+    --sun:#e0a93b;
+    --sky:#7a9bb0;
+    --line:#d8d2bd;
+    --done:#9aa896;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Archivo',sans-serif;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(63,94,58,.06) 0, transparent 38%),
+      radial-gradient(circle at 88% 82%, rgba(200,100,60,.07) 0, transparent 40%);
+    color:var(--ink);
+    line-height:1.5;
+    padding:34px 18px 80px;
+  }
+  .wrap{max-width:680px;margin:0 auto;}
+  header{
+    border-bottom:3px solid var(--ink);
+    padding-bottom:18px;margin-bottom:30px;
+  }
+  .kicker{
+    font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--clay);font-weight:700;margin-bottom:6px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:900;
+    font-size:clamp(2.4rem,8vw,3.6rem);line-height:.95;
+    letter-spacing:-.02em;
+  }
+  h1 em{font-style:italic;color:var(--moss);}
+  .progress-line{
+    display:flex;align-items:center;gap:12px;margin-top:16px;
+    font-size:.8rem;color:var(--moss-deep);font-weight:500;
+  }
+  .bar{flex:1;height:7px;background:var(--line);border-radius:99px;overflow:hidden;}
+  .bar span{display:block;height:100%;width:0;background:var(--moss);
+    border-radius:99px;transition:width .35s ease;}
+
+  .day{margin-bottom:38px;}
+  .day-head{
+    display:flex;align-items:baseline;gap:12px;margin-bottom:14px;
+  }
+  .day-head h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;
+    letter-spacing:-.01em;
+  }
+  .day-head .tag{
+    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:#fff;background:var(--moss);padding:3px 9px;border-radius:99px;font-weight:700;
+  }
+  .day.sun .day-head .tag{background:var(--clay);}
+
+  ul{list-style:none;}
+  li.item{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:13px 14px;border:1px solid var(--line);
+    border-radius:13px;background:rgba(255,255,255,.45);
+    margin-bottom:8px;cursor:pointer;transition:all .18s ease;
+    position:relative;
+  }
+  li.item:hover{border-color:var(--moss);background:rgba(255,255,255,.8);
+    transform:translateX(3px);}
+  .box{
+    flex-shrink:0;width:22px;height:22px;border:2px solid var(--moss);
+    border-radius:7px;margin-top:1px;display:grid;place-items:center;
+    transition:all .18s ease;
+  }
+  .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3.5;
+    fill:none;opacity:0;transition:opacity .15s ease;}
+  .body{flex:1;}
+  .time{
+    font-family:'Fraunces',serif;font-weight:600;font-size:.82rem;
+    color:var(--clay);letter-spacing:.01em;
+  }
+  .what{font-weight:500;font-size:1.02rem;margin-top:1px;}
+  .note{font-size:.85rem;color:#6a6f60;margin-top:3px;}
+  .fixed{
+    position:absolute;top:13px;right:13px;font-size:.62rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--sky);
+    font-weight:700;
+  }
+
+  li.item.done{background:rgba(154,168,150,.16);border-color:transparent;}
+  li.item.done .box{background:var(--moss);border-color:var(--moss);}
+  li.item.done .box svg{opacity:1;}
+  li.item.done .what,li.item.done .time{text-decoration:line-through;color:var(--done);}
+  li.item.done .note{text-decoration:line-through;}
+
+  .pack{
+    background:var(--moss-deep);color:var(--paper);
+    border-radius:18px;padding:26px 22px;margin-top:8px;
+  }
+  .pack h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.6rem;
+    color:#fff;margin-bottom:3px;}
+  .pack .sub{font-size:.82rem;color:#bcc9b4;margin-bottom:18px;}
+  .pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  @media(max-width:480px){.pack-grid{grid-template-columns:1fr;}}
+  li.pitem{
+    display:flex;gap:11px;align-items:center;padding:11px 13px;
+    border:1px solid rgba(255,255,255,.18);border-radius:11px;
+    cursor:pointer;transition:all .18s ease;font-weight:500;
+  }
+  li.pitem:hover{background:rgba(255,255,255,.08);}
+  li.pitem .box{border-color:var(--sun);width:20px;height:20px;}
+  li.pitem.done .box{background:var(--sun);border-color:var(--sun);}
+  li.pitem.done .box svg{opacity:1;stroke:var(--moss-deep);}
+  li.pitem.done span{text-decoration:line-through;color:#8a9684;}
+
+  footer{text-align:center;margin-top:36px;font-size:.78rem;color:#8c9082;}
+  .reset{
+    background:none;border:1px solid var(--line);color:#8c9082;
+    font-family:'Archivo';font-size:.78rem;padding:7px 16px;border-radius:99px;
+    cursor:pointer;margin-top:10px;transition:all .18s ease;
+  }
+  .reset:hover{border-color:var(--clay);color:var(--clay);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Saturday + Sunday</div>
+    <h1>Your <em>weekend</em> plan</h1>
+    <div class="progress-line">
+      <span id="pct">0%</span>
+      <div class="bar"><span id="barfill"></span></div>
+      <span id="count">0 / 0</span>
+    </div>
+  </header>
+
+  <section class="day sat">
+    <div class="day-head"><h2>Saturday</h2><span class="tag">Active day</span></div>
+    <ul id="sat"></ul>
+  </section>
+
+  <section class="day sun">
+    <div class="day-head"><h2>Sunday</h2><span class="tag">Prep + jazz</span></div>
+    <ul id="sun"></ul>
+  </section>
+
+  <section class="pack">
+    <h2>Saturday morning bag</h2>
+    <div class="sub">One bag, covers ride → downtime → facial</div>
+    <ul class="pack-grid" id="pack"></ul>
+  </section>
+
+  <footer>
+    Tap anything to check it off.
+    <br><button class="reset" onclick="resetAll()">Reset all</button>
+  </footer>
+</div>
+
+<script>
+const sat = [
+  {time:"8:00 – 10:00 AM", what:"MTB lesson", note:"Light snack first. Pack wipes + fresh shirt for after.", fixed:true},
+  {time:"10:15 AM – 12:15 PM", what:"Food + kill time", note:"Coffee shop or nails — freshen up with your bag."},
+  {time:"12:30 PM", what:"Facial", note:"Makeup-free, arrive a few minutes early.", fixed:true},
+  {time:"~1:45 PM", what:"Grocery run (30 min)", note:"Shop the whole week's recipes."},
+  {time:"2:30 – 4:30 PM", what:"Meal prep — part 1", note:"Cooking-heavy: roast proteins, cook grains, chop veg."},
+  {time:"~5:30 PM", what:"Head to friend's"},
+  {time:"6:00 PM", what:"Friend's house", fixed:true},
+];
+const sun = [
+  {time:"First thing", what:"Shred Society check-in + pictures", note:"Knock this out before anything else."},
+  {time:"Morning", what:"Workout 💪"},
+  {time:"Late morning", what:"Meal prep — part 2", note:"Finish assembly, portion into containers."},
+  {time:"Early afternoon", what:"Pick out work outfit", note:"Lay it out fully — shoes, accessories, passport by the bag."},
+  {time:"3:00 PM", what:"Head out for jazz", note:"Blanket/chairs, sunscreen, snacks or cash."},
+  {time:"4:00 PM", what:"Jazz in the park", fixed:true},
+];
+const pack = ["MTB bag","2× water bottles","Clothes to change into","Deodorant","Face wipe","Phone","Hair stuff","Face screen (sunscreen)","Kindle"];
+
+const state = {};
+const check = `<svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg>`;
+
+function makeItem(it, id){
+  const note = it.note ? `<div class="note">${it.note}</div>` : "";
+  const fixed = it.fixed ? `<div class="fixed">Booked</div>` : "";
+  return `<li class="item" data-id="${id}">
+    <div class="box">${check}</div>
+    <div class="body"><div class="time">${it.time}</div><div class="what">${it.what}</div>${note}</div>
+    ${fixed}
+  </li>`;
+}
+function makePack(txt, id){
+  return `<li class="pitem" data-id="${id}"><div class="box">${check}</div><span>${txt}</span></li>`;
+}
+
+document.getElementById('sat').innerHTML = sat.map((it,i)=>makeItem(it,'sat'+i)).join('');
+document.getElementById('sun').innerHTML = sun.map((it,i)=>makeItem(it,'sun'+i)).join('');
+document.getElementById('pack').innerHTML = pack.map((t,i)=>makePack(t,'pk'+i)).join('');
+
+const all = [...document.querySelectorAll('[data-id]')];
+all.forEach(el=>{
+  state[el.dataset.id]=false;
+  el.addEventListener('click',()=>{
+    state[el.dataset.id]=!state[el.dataset.id];
+    el.classList.toggle('done',state[el.dataset.id]);
+    update();
+  });
+});
+
+function update(){
+  const total=all.length;
+  const done=all.filter(el=>state[el.dataset.id]).length;
+  const p=total?Math.round(done/total*100):0;
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('count').textContent=done+' / '+total;
+  document.getElementById('barfill').style.width=p+'%';
+}
+function resetAll(){
+  all.forEach(el=>{state[el.dataset.id]=false;el.classList.remove('done');});
+  update();
+}
+update();
+</script>
+</body>
+</html>
